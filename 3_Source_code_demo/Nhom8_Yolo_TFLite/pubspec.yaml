@@ -1,0 +1,50 @@
+name: nhom8_yolo_tflite
+description: "Demo nhận diện vật thể thời gian thực trên Flutter với YOLO và TensorFlow Lite."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # ultralytics_yolo trên pub.dev yêu cầu Dart SDK tối thiểu 3.8
+  sdk: ">=3.8.0 <4.0.0"
+
+# Tất cả thư viện đều lấy từ https://pub.dev
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # https://pub.dev/packages/ultralytics_yolo
+  # Plugin chính thức của Ultralytics (publisher đã xác minh: ultralytics.com).
+  # Android chạy mô hình YOLO dạng TensorFlow Lite (LiteRT), iOS chạy Core ML.
+  # Phiên bản theo Quick Start trên pub.dev.
+  ultralytics_yolo: ^0.8.2
+
+  # Ba gói dưới đây dùng cho AI SEAT – chế độ phân tích video.
+  # https://pub.dev/packages/image_picker (publisher: flutter.dev) – chọn video
+  image_picker: ^1.2.4
+  # https://pub.dev/packages/video_player (publisher: flutter.dev) – đọc độ dài video
+  video_player: ^2.14.1
+  # https://pub.dev/packages/fc_native_video_thumbnail (publisher: flutter-cavalry.com)
+  # Cắt khung hình tại một mốc thời gian. Thay cho video_thumbnail 0.5.6 (dùng jcenter, Gradle mới báo lỗi).
+  fc_native_video_thumbnail: ^4.0.0
+  # https://pub.dev/packages/path_provider (publisher: flutter.dev) – thư mục tạm để chép video mẫu
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # https://pub.dev/packages/flutter_lints (publisher: flutter.dev)
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Thư mục chứa mô hình .tflite tự export (không bắt buộc).
+  # Mặc định dùng mô hình chính thức 'yolo26n', plugin tự tải về và lưu cache
+  # (theo Quick Start trên pub.dev).
+  assets:
+    - assets/models/
+    # Video mẫu cho AI SEAT: chép file Mixkit vào assets/videos/demo.mp4
+    - assets/videos/
+    # Khung hình cắt sẵn từ video (chạy tools/extract_frames.py) – dùng trên máy ảo
+    - assets/frames/
