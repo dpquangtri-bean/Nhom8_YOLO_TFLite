@@ -1,6 +1,6 @@
 # YOLO & TensorFlow Lite trên Flutter: Ứng dụng AI trong NHOM8 HAIR STUDIO
 
-Đề tài thuyết trình môn **Lập trình trên thiết bị di động** · Giảng viên: **Nguyễn Mạnh Hùng** · **Nhóm 08**
+Đề tài thuyết trình môn **Lập trình trên thiết bị di động** - Giảng viên: **Nguyễn Mạnh Hùng** - **Nhóm 08**
 
 | Họ tên | MSSV | Phần trình bày |
 |---|---|---|
